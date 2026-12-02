@@ -1,6 +1,6 @@
 # Tarea Final Curso 2 — Sistema Multiagente Desplegado: Productora de Eventos A2A
 
-Implementación local reproducible y desplegada en la nube (**Microsoft Azure**) de un **Sistema Multiagente para una Productora de Eventos**, comunicado mediante el protocolo **A2A (`a2a-sdk`)** y **MCP (`FastMCP`)**, con **RAG Documental**, **GraphRAG**, **Memoria Persistente en SQLite embebido (Costo $0 en Azure)**, **Servicio FastAPI con acceso protegido**, **Canal Web de Chat con síntesis de voz (ElevenLabs)** y **Consola para el Agente Auditor de IA** (*Trazas normalizadas, Enmascarado de PII, Golden Set, Scorecard y Kill Switch*).
+Implementación local reproducible y desplegada en la nube (**Heroku**) de un **Sistema Multiagente para una Productora de Eventos**, comunicado mediante el protocolo **A2A (`a2a-sdk`)** y **MCP (`FastMCP`)**, con **RAG Documental**, **GraphRAG**, **Memoria Persistente en SQLite embebido (Costo $0 en la nube)**, **Servicio FastAPI con acceso protegido**, **Canal Web de Chat con síntesis de voz (ElevenLabs)** y **Consola para el Agente Auditor de IA** (*Trazas normalizadas, Enmascarado de PII, Golden Set, Scorecard y Kill Switch*).
 
 ---
 
@@ -8,14 +8,15 @@ Implementación local reproducible y desplegada en la nube (**Microsoft Azure**)
 
 | Entregable / Recurso | Enlace / Detalle de acceso |
 | :--- | :--- |
-| **1. Repositorio Oficial en GitHub** | 👉 **[https://github.com/corellanacl/productora_eventos_final2](https://github.com/corellanacl/productora_eventos_final2)** (Rama `develop`) |
-| **2. Documento de Evidencias de Evaluación (Pauta)** | 📄 **[`EVIDENCIAS.md`](EVIDENCIAS.md)** *(Registro de pruebas de base y ampliaciones)* |
-| **3. Aplicación Desplegada en Microsoft Azure (Canal Web + Consola Auditor)** | 👉 **[https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/](https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/)** *(Abrir en **Microsoft Edge**)* |
-| **4. Servicio FastAPI en Azure (Swagger `/docs`)** | 👉 **[https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/docs](https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/docs)** |
-| **5. Registro Simple de Flujos Ejecutados (`/registro` y `/api/trazas`)** | 👉 `GET /registro` y `GET /api/trazas` (y botón **"📜 Registro Flujos"** en el Canal Web) |
-| **6. Consola del Agente Auditor (`/api/scorecard`, `/api/hallazgos`, `/api/kill-switch`)** | 👉 Botón **"📊 Scorecard Auditor"** en el Canal Web y endpoints REST/FastMCP |
-| **7. Guía Rápida Paso a Paso (1 sola terminal y Azure)** | 📄 **[`GUIA_EVALUACION_LOCAL.md`](GUIA_EVALUACION_LOCAL.md)** |
-| **8. Reglas Versionadas y Golden Set del Auditor** | 📁 **[`requerimientos/reglas_agentes.yaml`](requerimientos/reglas_agentes.yaml)** y **[`evals/golden_set/casos_auditoria.json`](evals/golden_set/casos_auditoria.json)** |
+| **1. Repositorio Oficial en GitHub** | 👉 **[https://github.com/corellanacl/productora_eventos_final2](https://github.com/corellanacl/productora_eventos_final2)** |
+| **2. Documento de Evidencias de Evaluación (Pauta)** | 📄 **[`EVIDENCIAS.md`](EVIDENCIAS.md)** y 📄 **[`EVIDENCIAS.pdf`](EVIDENCIAS.pdf)** |
+| **3. Aplicación Desplegada en la Nube (Heroku)** | 👉 **[https://productora-eventos-5a723e8a658a.herokuapp.com/](https://productora-eventos-5a723e8a658a.herokuapp.com/)** *(Canal Web + Consola Auditor)* |
+| **4. Servicio FastAPI en la Nube (Swagger `/docs`)** | 👉 **[https://productora-eventos-5a723e8a658a.herokuapp.com/docs](https://productora-eventos-5a723e8a658a.herokuapp.com/docs)** |
+| **5. Registro Simple de Flujos Ejecutados (`/registro` y `/api/trazas`)** | 👉 **[https://productora-eventos-5a723e8a658a.herokuapp.com/registro](https://productora-eventos-5a723e8a658a.herokuapp.com/registro)** y botón **"📜 Registro Flujos"** en el Canal Web |
+| **6. Consola del Agente Auditor (`/api/scorecard`, `/api/hallazgos`, `/api/kill-switch`)** | 👉 **[https://productora-eventos-5a723e8a658a.herokuapp.com/api/scorecard](https://productora-eventos-5a723e8a658a.herokuapp.com/api/scorecard)** y botón **"📊 Scorecard Auditor"** en el Canal Web |
+| **7. Workflow n8n de Disponibilidad en Producción** | 🔗 Webhook: `https://fparis.app.n8n.cloud/webhook/disponibilidad-fecha` (Archivo: `n8n/flujo_disponibilidad_fecha.json`) |
+| **8. Guía Rápida Paso a Paso (Local y Nube)** | 📄 **[`GUIA_EVALUACION_LOCAL.md`](GUIA_EVALUACION_LOCAL.md)** |
+| **9. Reglas Versionadas y Golden Set del Auditor** | 📁 **[`requerimientos/reglas_agentes.yaml`](requerimientos/reglas_agentes.yaml)** y **[`evals/golden_set/casos_auditoria.json`](evals/golden_set/casos_auditoria.json)** |
 
 ---
 
@@ -64,11 +65,11 @@ El **Agente Principal (`Coordinador`)** cumple simultáneamente los roles de **R
 | **Base 2: Delegación mediante A2A** | **0,5** | `src/coordinador/cliente.py` y `graph.py`: Delega por JSON-RPC A2A a `8002`, `8003` y `8004`, mostrando encargo, respuesta del especialista e integración. |
 | **Base 3: Seguridad** | **0,5** | `scripts/web.py` (`verificar_acceso` -> HTTP 401) + bloqueo de exceso de aforo (>200) y anulación sin código `AUT-PROD-2026` + enmascarado PII (`src/comun/pii.py`). |
 | **Base 4: Resiliencia** | **0,5** | `src/comun/llm.py` (rotación automática de modelos Gemini ante 503/429) + `src/comun/mcp_clientes.py` (cascada de 3 APIs en internet -> Nivel 4 Lista local de respaldo con mensaje claro). |
-| **Base 5: Despliegue y Registro** | **0,5** | Desplegado en Azure App Service + endpoint `/registro` (`/api/trazas`) en SQLite que muestra qué flujo se ejecutó y cómo terminó. |
+| **Base 5: Despliegue y Registro** | **0,5** | Desplegado en la nube (**Heroku**) + endpoint `/registro` (`/api/trazas`) en SQLite que muestra qué flujo se ejecutó y cómo terminó. |
 | **Ampliación 1: GraphRAG** | **+1,0** | `src/comun/rag_eventos.py` (`consultar_grafo_graphrag`): Grafo de 15 nodos y 21 relaciones de la productora; devuelve recorrido explícito `[Nodo A] --(REL)--> [Nodo B]` y respuesta respaldada. |
 | **Ampliación 2: RAG Documental** | **+0,5** | `src/comun/rag_eventos.py` (`recuperar_documentos_rag`): Recupera fragmentos y fuentes exactas de `datos/documentos_productora/*.md` (contratos, cancelación, aforos y descorche). |
 | **Ampliación 3: Uso de MCP** | **+0,5** | `src/comun/mcp_clientes.py`: Herramientas MCP de Banquetería (`TheMealDB`/`TheCocktailDB` -> `DummyJSON`/`SampleAPIs` -> `OpenFoodFacts`) y Música (`iTunes` -> `Deezer` -> `MusicBrainz`) + FastMCP Auditor. |
-| **Ampliación 4: Memoria Persistente** | **+0,5** | `src/comun/base_datos.py`: Persistencia en SQLite embebido (`datos/productora_eventos.db`, costo $0 en Azure) de sesiones (`memoria_sesiones`) y cotizaciones (`eventos_reservas`). |
+| **Ampliación 4: Memoria Persistente** | **+0,5** | `src/comun/base_datos.py`: Persistencia en SQLite embebido (`datos/productora_eventos.db`, costo $0 en la nube) de sesiones (`memoria_sesiones`) y cotizaciones (`eventos_reservas`). |
 | **Ampliación 5: Evaluación y Control Avanzado** | **+0,5** | `evals/golden_set/casos_auditoria.json` (9 casos versionados ejecutados en `pytest`), control de autorización `AUT-PROD-2026` y `Kill Switch` por agente (`/api/kill-switch`). |
 | **Ampliación 6: Observabilidad Avanzada y Auditor** | **+0,5** | Trazas con latencia en ms, tokens, herramientas ReAct/MCP/A2A y **Scorecard de cumplimiento** (`/api/scorecard` y consola web). |
 | **Ampliación 7: Flujo adicional A2A con n8n** | **+1,0** | `n8n/flujo_disponibilidad_fecha.json` + `src/agente_disponibilidad/` (puerto `8005`): caso nuevo de **disponibilidad de fecha**. El Coordinador delega por A2A al `Agente de disponibilidad`, que encarga al workflow n8n la revisión de feriados de Chile (API Nager.Date) y el recargo por día. La respuesta incluye el **id de ejecución de n8n**. Ver sección 6. |
@@ -170,7 +171,7 @@ El Coordinador fija `recargo_dia_pct` y `fecha_evento` en la llamada a la herram
 1. En n8n: *Workflows → Import from File* → `n8n/flujo_disponibilidad_fecha.json`.
 2. En el nodo `Webhook encargo A2A`, crear una credencial *Header Auth* con nombre `X-Token-N8N` y el valor del token.
 3. Activar el workflow y copiar la *Production URL* del webhook.
-4. En `.env` (y en la configuración de Azure App Service): `N8N_WEBHOOK_URL` y `N8N_TOKEN`.
+4. En `.env` (y en las Config Vars de Heroku): `N8N_WEBHOOK_URL` y `N8N_TOKEN`.
 
 ### Prueba reproducible (encargo, ejecución en n8n y resultado utilizado)
 ```bash
