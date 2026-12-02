@@ -29,6 +29,7 @@
 
 ## 🚀 Entorno y Acceso al Servicio para la Evaluación
 
+- **Dirección Desplegada en la Nube (Heroku):** `https://productora-eventos-5a723e8a658a.herokuapp.com/`
 - **Dirección Local del Servicio Web y Consola Auditor:** `http://127.0.0.1:8000`
 - **Mecanismo de Autenticación:** Cabecera HTTP `Authorization: Bearer <TOKEN_ACCESO>` o parámetro de interfaz web.
 - **Token de Acceso de Evaluación:** `uai-2026`
