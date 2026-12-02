@@ -8,13 +8,14 @@ Implementación local reproducible y desplegada en la nube (**Microsoft Azure**)
 
 | Entregable / Recurso | Enlace / Detalle de acceso |
 | :--- | :--- |
-| **1. Repositorio Oficial en GitHub** | 👉 **[https://github.com/gloria2014/productora-eventos](https://github.com/gloria2014/productora-eventos)** |
-| **2. Aplicación Desplegada en Microsoft Azure (Canal Web + Consola Auditor)** | 👉 **[https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/](https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/)** *(Abrir en **Microsoft Edge**)* |
-| **3. Servicio FastAPI en Azure (Swagger `/docs`)** | 👉 **[https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/docs](https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/docs)** |
-| **4. Registro Simple de Flujos Ejecutados (`/registro` y `/api/trazas`)** | 👉 `GET /registro` y `GET /api/trazas` (y botón **"📜 Registro Flujos"** en el Canal Web) |
-| **5. Consola del Agente Auditor (`/api/scorecard`, `/api/hallazgos`, `/api/kill-switch`)** | 👉 Botón **"📊 Scorecard Auditor"** en el Canal Web y endpoints REST/FastMCP |
-| **6. Guía Rápida Paso a Paso (1 sola terminal y Azure)** | 📄 **[`GUIA_EVALUACION_LOCAL.md`](GUIA_EVALUACION_LOCAL.md)** |
-| **7. Reglas Versionadas y Golden Set del Auditor** | 📁 **[`requerimientos/reglas_agentes.yaml`](requerimientos/reglas_agentes.yaml)** y **[`evals/golden_set/casos_auditoria.json`](evals/golden_set/casos_auditoria.json)** |
+| **1. Repositorio Oficial en GitHub** | 👉 **[https://github.com/corellanacl/productora_eventos_final2](https://github.com/corellanacl/productora_eventos_final2)** (Rama `develop`) |
+| **2. Documento de Evidencias de Evaluación (Pauta)** | 📄 **[`EVIDENCIAS.md`](EVIDENCIAS.md)** *(Registro de pruebas de base y ampliaciones)* |
+| **3. Aplicación Desplegada en Microsoft Azure (Canal Web + Consola Auditor)** | 👉 **[https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/](https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/)** *(Abrir en **Microsoft Edge**)* |
+| **4. Servicio FastAPI en Azure (Swagger `/docs`)** | 👉 **[https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/docs](https://sistema-multiagente-a2a-uai-hzffeucaf5ghcxhk.westus3-01.azurewebsites.net/docs)** |
+| **5. Registro Simple de Flujos Ejecutados (`/registro` y `/api/trazas`)** | 👉 `GET /registro` y `GET /api/trazas` (y botón **"📜 Registro Flujos"** en el Canal Web) |
+| **6. Consola del Agente Auditor (`/api/scorecard`, `/api/hallazgos`, `/api/kill-switch`)** | 👉 Botón **"📊 Scorecard Auditor"** en el Canal Web y endpoints REST/FastMCP |
+| **7. Guía Rápida Paso a Paso (1 sola terminal y Azure)** | 📄 **[`GUIA_EVALUACION_LOCAL.md`](GUIA_EVALUACION_LOCAL.md)** |
+| **8. Reglas Versionadas y Golden Set del Auditor** | 📁 **[`requerimientos/reglas_agentes.yaml`](requerimientos/reglas_agentes.yaml)** y **[`evals/golden_set/casos_auditoria.json`](evals/golden_set/casos_auditoria.json)** |
 
 ---
 
