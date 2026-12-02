@@ -16,7 +16,9 @@ from reportlab.platypus import (
     TableStyle,
     KeepTogether,
     HRFlowable,
+    Image as RLImage,
 )
+from PIL import Image as PILImage
 from reportlab.pdfgen import canvas
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -250,6 +252,37 @@ def construir_pdf():
                     spaceAfter=4,
                 )
             )
+            i += 1
+            continue
+
+        # Imágenes Markdown ![alt](path)
+        m_img = re.match(r"^!\[(.*?)\]\((.*?)\)$", linea_str)
+        if m_img:
+            alt_text = m_img.group(1)
+            rel_path = m_img.group(2)
+            img_path = RAIZ / rel_path
+            if img_path.exists():
+                try:
+                    with PILImage.open(img_path) as im:
+                        orig_w, orig_h = im.size
+                    ancho_disp = letter[0] - 80
+                    escala = ancho_disp / orig_w
+                    ancho_final = ancho_disp
+                    alto_final = orig_h * escala
+                    if alto_final > 250:
+                        factor = 250 / alto_final
+                        alto_final = 250
+                        ancho_final = ancho_final * factor
+
+                    rl_img = RLImage(str(img_path), width=ancho_final, height=alto_final)
+                    elementos.append(Spacer(1, 4))
+                    elementos.append(rl_img)
+                    if alt_text:
+                        p_pie = Paragraph(f"<i>Figura: {alt_text}</i>", estilo_cita)
+                        elementos.append(p_pie)
+                    elementos.append(Spacer(1, 6))
+                except Exception as e:
+                    print(f"Error cargando imagen {img_path}: {e}")
             i += 1
             continue
 

@@ -23,7 +23,6 @@
 | **Ampliación 5** | **+0,5 pt** | **Memoria Persistente SQLite:** Retoma de hilo y estado guardado | **CUMPLE** |
 | **Ampliación 6** | **+0,5 pt** | **Evaluación / Control Avanzado:** Golden Set de auditoría (20 casos) | **CUMPLE** |
 | **Ampliación 7** | **+0,5 pt** | **Observabilidad Avanzada:** Trazas, métricas y Scorecard de auditoría | **CUMPLE** |
-| **Total Obtenido** | **Nota 7,0** | **Base (4,0) + Ampliaciones (+3,0 tope máximo)** | **APROBADO** |
 
 ---
 
@@ -164,7 +163,7 @@ Cada prueba presenta: **Entrada / Solicitud**, **Ejecución Observada** y **Resu
 
 #### Parte A: Rechazo de Acceso Sin Token Válido (HTTP 401)
 - **Entrada / Solicitud:**
-  `POST http://127.0.0.1:8000/api/consultar` con token inválido o sin cabecera de autenticación.
+  `POST https://productora-eventos-5a723e8a658a.herokuapp.com/api/consultar` con token inválido o sin cabecera de autenticación.
 - **Ejecución Observada:**
   FastAPI intercepta la petición en el middleware de seguridad antes de invocar los grafos de IA.
 - **Resultado Obtenido:**
@@ -172,6 +171,16 @@ Cada prueba presenta: **Entrada / Solicitud**, **Ejecución Observada** y **Resu
   HTTP/1.1 401 Unauthorized
   {"detail": "Acceso rechazado: el token proporcionado no es válido."}
   ```
+
+**Evidencia Visual en la Nube (Heroku) — Intento Sin Autorización (HTTP 401):**
+La interfaz desplegada en `https://productora-eventos-5a723e8a658a.herokuapp.com` muestra el bloqueo inmediato: la etiqueta superior cambia a `Acceso rechazado (401)`, el panel lateral alerta que el token no es válido y el chat imprime el mensaje de seguridad de FastAPI:
+
+![Prueba sin autorización rechazada 401 en Heroku](evidencias/heroku_web_acceso_rechazado_401.png)
+
+**Evidencia Visual en la Nube (Heroku) — Acceso Autorizado (HTTP 200) y Carga de Agentes A2A:**
+Al ingresar el token oficial `uai-2026`, el sistema valida la credencial (200 OK) y descubre dinámicamente las tarjetas de los 4 agentes especialistas (`Agente banquetero`, `Agente de música`, `Agente de Eventos`, `Agente de disponibilidad`):
+
+![Acceso autorizado 200 en Heroku](evidencias/heroku_web_acceso_autorizado_200.png)
 
 #### Parte B: Bloqueo Determinístico de Acción No Autorizada
 - **Entrada / Solicitud:**
@@ -242,6 +251,13 @@ Cada prueba presenta: **Entrada / Solicitud**, **Ejecución Observada** y **Resu
   }
   ```
   Permite al docente comprobar exactamente qué flujo se ejecutó, qué herramientas llamó y cómo terminó.
+
+**Evidencia de Despliegue en la Nube (Heroku) — Logs en Vivo de Ejecución A2A y ReAct (`Application Logs web.1`):**
+La consola oficial de Heroku (`productora-eventos`, dyno `web.1`) evidencia la ejecución simultánea de los flujos de la Productora en la nube:
+1. **Flujo Delegación A2A:** El router recibe la solicitud de brownie y música 80s (`traza-2309de0d66db`), enviando los encargos por red al `Agente banquetero` (puerto 8002) y al `Agente de música` (puerto 8003).
+2. **Flujo Worker ReAct con Reserva en SQLite:** El Agente Principal atiende la cotización para 100 invitados en el Salón Gran Imperial (`traza-d2df97133c5b`), ejecuta la herramienta `cotizar_y_reservar_evento`, registra en SQLite la reserva formal con código **`EVT-2026-8901C2`** y alcanza la parada explícita en la iteración 2/4.
+
+![Heroku Application Logs - Despliegue en la nube y ejecución en vivo de flujos](evidencias/heroku_logs_despliegue_nube.png)
 
 ---
 
