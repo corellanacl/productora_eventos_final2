@@ -897,19 +897,56 @@ HTML_PAGINA = r"""<!DOCTYPE html>
       btnVoz.textContent = '🔊 Escuchar respuesta (ElevenLabs)';
       const contenedorPlayer = document.createElement('span');
 
+      let reproduciendo = false;
+      let audioActual = null;
+
+      function detenerAudio() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        if (audioActual) {
+          audioActual.pause();
+          audioActual.currentTime = 0;
+        }
+        reproduciendo = false;
+        btnVoz.textContent = '🔊 Escuchar respuesta';
+        btnVoz.disabled = false;
+      }
+
       function hablarLocal(textoOriginal) {
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
         const limpio = textoOriginal.replace(/\[([^\]]+)\]/g, '$1. ').replace(/[*_`#>-]+/g, ' ');
         const utter = new SpeechSynthesisUtterance(limpio);
         utter.lang = 'es-ES';
+        reproduciendo = true;
         btnVoz.textContent = '⏹️ Detener voz';
         btnVoz.disabled = false;
-        utter.onend = () => { btnVoz.textContent = '🔊 Escuchar respuesta'; };
+        utter.onend = () => {
+          reproduciendo = false;
+          btnVoz.textContent = '🔊 Escuchar respuesta';
+        };
+        utter.onerror = () => {
+          reproduciendo = false;
+          btnVoz.textContent = '🔊 Escuchar respuesta';
+        };
         window.speechSynthesis.speak(utter);
       }
 
       async function reproducirVoz() {
+        if (reproduciendo) {
+          detenerAudio();
+          return;
+        }
+
+        if (audioActual) {
+          reproduciendo = true;
+          btnVoz.textContent = '⏹️ Detener voz';
+          audioActual.currentTime = 0;
+          audioActual.play().catch(() => {});
+          return;
+        }
+
         btnVoz.disabled = true;
         btnVoz.textContent = '⏳ Generando audio...';
         try {
@@ -925,11 +962,31 @@ HTML_PAGINA = r"""<!DOCTYPE html>
           const audioEl = document.createElement('audio');
           audioEl.controls = true;
           audioEl.src = urlAudio;
+          audioActual = audioEl;
+
+          audioEl.onplay = () => {
+            reproduciendo = true;
+            btnVoz.textContent = '⏹️ Detener voz';
+          };
+          audioEl.onpause = () => {
+            if (audioEl.currentTime === 0 || audioEl.ended) {
+              reproduciendo = false;
+              btnVoz.textContent = '🔊 Escuchar respuesta';
+            }
+          };
+          audioEl.onended = () => {
+            reproduciendo = false;
+            btnVoz.textContent = '🔊 Escuchar respuesta';
+          };
+
           contenedorPlayer.appendChild(audioEl);
-          btnVoz.textContent = '🔊 Volver a generar audio';
+          reproduciendo = true;
+          btnVoz.textContent = '⏹️ Detener voz';
           btnVoz.disabled = false;
           audioEl.play().catch(() => {});
-        } catch (e) { hablarLocal(texto); }
+        } catch (e) {
+          hablarLocal(texto);
+        }
       }
 
       btnVoz.addEventListener('click', reproducirVoz);
