@@ -40,11 +40,11 @@ def main() -> int:
     puerto_principal = os.getenv("PORT") or os.getenv("WEBSITES_PORT") or os.getenv("PUERTO_WEB") or "8000"
     host_principal = os.getenv("HOST_WEB", "0.0.0.0")
 
-    # Si estamos corriendo en Azure App Service (WEBSITE_SITE_NAME está definido),
-    # arrancamos en un único proceso liviano para evitar agotar RAM/CPU del plan de Azure (503).
-    if os.getenv("WEBSITE_SITE_NAME"):
+    # Si estamos corriendo en la nube (Azure App Service o Heroku),
+    # arrancamos en un único proceso liviano para evitar agotar RAM/CPU del dyno (503 / H14 / R14).
+    if os.getenv("WEBSITE_SITE_NAME") or os.getenv("DYNO") or os.getenv("HEROKU_APP_ID"):
         print(
-            f"[AZURE] Iniciando Productora de Eventos FastAPI + Agentes A2A en modo nube ({host_principal}:{puerto_principal})..."
+            f"[NUBE] Iniciando Productora de Eventos FastAPI + Agentes A2A en modo nube ({host_principal}:{puerto_principal})..."
         )
         os.chdir(str(RAIZ))
         if str(RAIZ) not in sys.path:
