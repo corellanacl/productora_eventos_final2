@@ -68,12 +68,22 @@ def _cargar_agentes_integrados() -> list[dict]:
 
 
 async def descubrir() -> list[dict]:
-    """Descarga la ficha de cada agente por red A2A, o usa el modo integrado si corre en instancia única (Azure)."""
+    """Descarga la ficha de cada agente por red A2A, o usa el modo integrado si corre en instancia única (Azure o Heroku)."""
     global CATALOGO
     resultado: list[dict] = []
 
-    # Si estamos en Azure App Service (WEBSITE_SITE_NAME), usar timeout corto para detección rápida
-    timeout_red = 2.5 if os.getenv("WEBSITE_SITE_NAME") else 15.0
+    # En nube mono-proceso (Azure o Heroku sin agentes externos configurados), activar modo integrado de inmediato
+    en_nube = bool(os.getenv("WEBSITE_SITE_NAME") or os.getenv("DYNO") or os.getenv("HEROKU_APP_ID"))
+    if en_nube and not os.getenv("URLS_AGENTES", "").strip():
+        resultado = _cargar_agentes_integrados()
+        if resultado:
+            print(
+                f"[CATALOGO A2A] Modo contenedor único activo (Nube): {len(resultado)} agentes A2A cargados."
+            )
+            CATALOGO = resultado
+            return resultado
+
+    timeout_red = 1.5 if en_nube else 15.0
 
     for url in URLS:
         try:

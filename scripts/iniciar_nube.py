@@ -49,10 +49,10 @@ def main() -> int:
         os.chdir(str(RAIZ))
         if str(RAIZ) not in sys.path:
             sys.path.insert(0, str(RAIZ))
+        os.environ["WEB_CONCURRENCY"] = "1"
         import uvicorn
-        from scripts.web import app as app_fastapi
 
-        uvicorn.run(app_fastapi, host=host_principal, port=int(puerto_principal))
+        uvicorn.run("scripts.web:app", host=host_principal, port=int(puerto_principal), workers=1)
         return 0
 
     try:
