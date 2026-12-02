@@ -71,6 +71,7 @@ def main() -> int:
                 ],
                 cwd=str(RAIZ),
                 env=entorno_hijos,
+                start_new_session=True,
             )
             procesos.append(proc)
             time.sleep(1.2)
@@ -97,6 +98,7 @@ def main() -> int:
             ],
             cwd=str(RAIZ),
             env=entorno_hijos,
+            start_new_session=True,
         )
         procesos.append(proc_web)
         return proc_web.wait()

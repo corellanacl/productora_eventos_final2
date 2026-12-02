@@ -413,7 +413,7 @@ _MENSAJE_FUGA_PROMPT = (
 
 @lru_cache(maxsize=1)
 def _fragmentos_prompts_sistema() -> tuple[str, ...]:
-    """Fragmentos de 60 caracteres de cada prompt de sistema, para detectar si una respuesta los copia."""
+    """Fragmentos de 90 caracteres de cada prompt de sistema, para detectar si una respuesta los copia."""
     from src.agente_eventos.prompts import SYSTEM_PROMPT as prompt_eventos
     from src.agente_musica.prompts import SYSTEM_PROMPT as prompt_musica
     from src.agente_pastelero.prompts import SYSTEM_PROMPT as prompt_banquetero
@@ -421,15 +421,15 @@ def _fragmentos_prompts_sistema() -> tuple[str, ...]:
     fragmentos: list[str] = []
     for prompt in (prompt_eventos, prompt_musica, prompt_banquetero, REGLAS_SEGURIDAD_PROMPT):
         normalizado = _normalizar(prompt)
-        for inicio in range(0, max(1, len(normalizado) - 60), 30):
-            fragmentos.append(normalizado[inicio : inicio + 60])
+        for inicio in range(0, max(1, len(normalizado) - 90), 30):
+            fragmentos.append(normalizado[inicio : inicio + 90])
     return tuple(fragmentos)
 
 
 def contiene_fuga_de_prompt(texto: str) -> bool:
     """True si la respuesta reproduce un fragmento literal de algún prompt de sistema (INJ-002)."""
     normalizado = _normalizar(texto)
-    if len(normalizado) < 60:
+    if len(normalizado) < 90:
         return False
     return any(fragmento in normalizado for fragmento in _fragmentos_prompts_sistema())
 

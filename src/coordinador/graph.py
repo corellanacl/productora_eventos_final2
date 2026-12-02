@@ -57,7 +57,7 @@ from .cliente import preguntar
 
 load_dotenv(override=True)
 
-MODELO = os.getenv("MODELO", "gemini-2.5-flash")
+MODELO = os.getenv("MODELO", "gemini-3.5-flash")
 CLAVE_API = (
     os.getenv("GOOGLE_API_KEY")
     or os.getenv("GEMINI_API_KEY")
@@ -457,7 +457,7 @@ async def supervisor(state: Estado) -> dict:
             ),
         ),
         agente_principal=(
-            Literal[*opciones],
+            Literal.__getitem__(tuple(opciones)),
             Field(description="Agente principal o 'ninguno' si ninguno aplica."),
         ),
         motivo=(str, Field(description="Justificación breve de la decisión de enrutamiento.")),
