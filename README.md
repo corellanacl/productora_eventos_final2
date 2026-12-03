@@ -22,10 +22,10 @@ Implementación local reproducible y desplegada en la nube (**Heroku**) de un **
 
 ## 1. Integrantes del Grupo y Aportes
 
-- **Gloria** — Diseño e implementación del **`Agente de Banquetería y Pastelería`** (`src/agente_pastelero/`, alimentos/cóctel, postres/tortas, barra de bebidas, escalado exacto de porciones, sustitutos y MCP gastronómico), Servicio FastAPI protegido, Canal Web y voz con ElevenLabs.
-- **Patricio** — Diseño e implementación del **`Agente Musical y DJ de Eventos`** (`src/agente_musica/`, repertorio multigénero por ritmo, momento del evento e idioma + MCP musical con cascada de 3 APIs y respaldo local).
-- **Cristobal** — Diseño e implementación del **`Agente Productor de Eventos`** (`src/agente_eventos/`, logística de salones, control de aforos legales, cálculo de presupuestos con guardias/garzones, RAG Documental de contratos y GraphRAG de compatibilidad).
-- **Cristian** — Diseño del **`Coordinador / Agente Principal`** (`src/coordinador/`, rol dual **Router + Worker ReAct**, delegación A2A, Memoria Persistente en SQLite, enmascarado de PII y Consola de Auditoría).
+- **Gloria Castro** — Diseño e implementación del **`Agente de Banquetería y Pastelería`** (`src/agente_pastelero/`, alimentos/cóctel, postres/tortas, barra de bebidas, escalado exacto de porciones, sustitutos y MCP gastronómico), Servicio FastAPI protegido, Canal Web y voz con ElevenLabs.
+- **Juan Francisco Paris** — Diseño e implementación del **`Agente Musical y DJ de Eventos`** (`src/agente_musica/`, repertorio multigénero por ritmo, momento del evento e idioma + MCP musical con cascada de 3 APIs y respaldo local).
+- **Cristobal Bricke** — Diseño e implementación del **`Agente Productor de Eventos`** (`src/agente_eventos/`, logística de salones, control de aforos legales, cálculo de presupuestos con guardias/garzones, RAG Documental de contratos y GraphRAG de compatibilidad).
+- **Cristian Orellana** — Diseño del **`Coordinador / Agente Principal`** (`src/coordinador/`, rol dual **Router + Worker ReAct**, delegación A2A, Memoria Persistente en SQLite, enmascarado de PII y Consola de Auditoría).
 
 ---
 
